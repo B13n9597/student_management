@@ -1,0 +1,10 @@
+<h2>Course Details</h2>
+
+<p><b>Course:</b> {{ course.course_name }}</p>
+<p><b>Student:</b> {{ course.student.name }}</p>
+<p><b>Credit Hours:</b> {{ course.credit_hours }}</p>
+<p><b>Department:</b> {{ course.department }}</p>
+<p><b>Year:</b> {{ course.year }}</p>
+<p><b>Semester:</b> {{ course.semester }}</p>
+
+<a href="{% url 'course_list' %}">Back to list</a>

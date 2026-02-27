@@ -1,0 +1,32 @@
+<h2>Course List</h2>
+
+<a href="{% url 'course_create' %}">Add Course</a>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Course</th>
+        <th>Student</th>
+        <th>Credits</th>
+        <th>Department</th>
+        <th>Year</th>
+        <th>Semester</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for course in courses %}
+    <tr>
+        <td>{{ course.course_name }}</td>
+        <td>{{ course.student.name }}</td>
+        <td>{{ course.credit_hours }}</td>
+        <td>{{ course.department }}</td>
+        <td>{{ course.year }}</td>
+        <td>{{ course.semester }}</td>
+        <td>
+            <a href="{% url 'course_detail' course.id %}">View</a> |
+            <a href="{% url 'course_update' course.id %}">Edit</a> |
+            <a href="{% url 'course_delete' course.id %}"
+               onclick="return confirm('Delete this course?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
